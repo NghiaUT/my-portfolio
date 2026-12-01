@@ -3,9 +3,30 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="src/assets/icon.png" type="image/png">
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.setAttribute('data-theme', saved);
+      } else {
+        document.documentElement.setAttribute(
+          'data-theme',
+          window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        );
+      }
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="src/assets/icon.png" type="image/png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NghiaTran Portfolio</title>
+  <title>Trọng Nghĩa — Backend &amp; Full-Stack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+  />
 </head>
 
 <body>

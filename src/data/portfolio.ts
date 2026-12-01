@@ -3,18 +3,18 @@ import type { Project, ContactLink, SkillGroup } from "../types/index.type";
 export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "C++"],
+    items: ["TypeScript", "JavaScript", "Java", "Python", "C++"],
   },
   {
-    category: "Backend",
+    category: "Backend & Databases",
     items: [
       "Node.js",
       "Express",
+      "Spring Boot",
       "Prisma",
       "PostgreSQL",
       "MySQL",
       "Redis",
-      "JWT",
     ],
   },
   {
@@ -22,31 +22,61 @@ export const skillGroups: SkillGroup[] = [
     items: ["React", "Vite", "TailwindCSS", "React Query"],
   },
   {
-    category: "Practice",
-    items: ["Git", "Scrum / Agile", "REST API design"],
+    category: "DevOps & Observability",
+    items: ["Docker", "Git", "Prometheus", "Grafana"],
   },
 ];
 
 export const projects: Project[] = [
   {
-    id: "fotobook",
-    title: "Fotobook",
-    role: "Full-stack Developer · Internship",
+    id: "ticket-booking-api",
+    title: "Ticket Booking API",
+    role: "Backend Developer · Personal Project",
     description:
-      "Photo-sharing platform built during an internship at NUS Technology, structured as a monorepo housing both backend and frontend.",
+      "High-concurrency event ticketing backend engineered to handle flash-sale seat reservations without double-booking, with real-time seat updates and payment webhooks.",
     highlights: [
-      "Used Prisma transactions to keep photo uploads consistent and roll back cleanly on failure",
-      "Fixed a race condition triggered by rapid consecutive uploads",
-      "Offloaded email delivery and image processing to a Redis + BullMQ queue",
+      "Prevented double-booking via PostgreSQL atomic Compare-and-Swap paired with a scheduled safety-net job releasing expired 5-minute seat holds",
+      "Broadcast live seat availability over WebSocket STOMP and implemented extensible Strategy/Factory payment flows (VNPay, Mock) with async IPN webhooks",
+      "Built stateless JWT auth with DB-backed refresh token rotation, RBAC, AWS S3 uploads, and Micrometer + Prometheus + Grafana latency metrics (p50/p95/p99), deployed via Docker",
     ],
     techStack: [
-      "React",
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Spring Security (JWT)",
+      "WebSocket STOMP",
+      "AWS S3",
+      "Prometheus",
+      "Grafana",
+      "Docker",
+    ],
+    repoUrl: "https://github.com/NghiaUT/TicketBooking-Java",
+    demoUrl: "https://ticketbooking-java.onrender.com/swagger-ui/index.html",
+    demoLabel: "Swagger UI",
+  },
+  {
+    id: "fotobook",
+    title: "Fotobook",
+    role: "Full-stack Developer · NUS Technology Internship",
+    description:
+      "Full-stack photo-sharing platform built from Figma as a TypeScript monorepo during an internship at NUS Technology.",
+    highlights: [
+      "Wrapped multi-step photo uploads in Prisma transactions to roll back cleanly on failure instead of leaving orphaned DB records",
+      "Resolved a race condition during rapid consecutive uploads to prevent duplicate or lost records",
+      "Decoupled verification emails and image processing from the request cycle using Redis + BullMQ, with JWT auth and Multer uploads",
+    ],
+    techStack: [
       "TypeScript",
       "Node.js",
       "Express",
       "Prisma",
       "PostgreSQL",
       "Redis",
+      "BullMQ",
+      "React",
+      "Vite",
+      "TailwindCSS",
+      "React Query",
     ],
     repoUrl: "https://github.com/NghiaUT/NUS-Final-App",
     demoUrl: "https://nus-final-app.vercel.app",
@@ -56,11 +86,11 @@ export const projects: Project[] = [
     title: "EventPass",
     role: "Business Analyst → Fullstack Developer",
     description:
-      "Event ticketing platform with dynamic QR check-in and Google/Facebook login, built through a Scrum workflow.",
+      "Scrum-based event ticketing platform supporting dynamic QR code check-in and social login via Google and Facebook.",
     highlights: [
-      "Gathered requirements and mapped the booking/check-in business flow in early sprints",
-      "Shipped features as a fullstack developer once the backlog moved into build phase",
-      "Built a consistent React UX for the time-sensitive QR check-in flow",
+      "Gathered requirements and mapped booking and check-in business flows during early sprints",
+      "Transitioned into development in later sprints to ship backlog features and OAuth login integration",
+      "Built a responsive React UX tailored for fast feedback during live-event QR check-in",
     ],
     techStack: ["React", "Vite", "TailwindCSS"],
     repoUrl: "https://github.com/NghiaUT/EventPass_Frontend",
@@ -80,19 +110,6 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/NghiaUT/CourseCamp_Frontend",
     secondaryRepoUrl: "https://github.com/NghiaUT/CourseCamp-Backend",
     secondaryRepoLabel: "Backend Repo",
-  },
-  {
-    id: "student-management",
-    title: "Student Management System",
-    role: "Fullstack Developer",
-    description:
-      "Advanced Software Lab exercise: a student management system built end to end, from API and database to frontend.",
-    highlights: [
-      "Designed the database schema and REST API for student records",
-      "Built the frontend interface consuming the API",
-    ],
-    techStack: ["HTML", "JavaScript", "Node.js"],
-    repoUrl: "https://github.com/NghiaUT/Advanced-Software-Lab",
   },
 ];
 
@@ -117,54 +134,3 @@ export const contactLinks: ContactLink[] = [
     icon: "linkedin",
   },
 ];
-
-export const TECH_ICONS = [
-  {
-    name: "JavaScript",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  },
-  {
-    name: "TypeScript",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-  },
-  {
-    name: "React",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  },
-  {
-    name: "Node.js",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  },
-  {
-    name: "Express",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
-  },
-  {
-    name: "PostgreSQL",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-  },
-  {
-    name: "MySQL",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  },
-  {
-    name: "Redis",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
-  },
-  {
-    name: "Python",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  },
-  {
-    name: "Java",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-  },
-  {
-    name: "C++",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-  },
-  {
-    name: "TailwindCSS",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-  },
-] as const;

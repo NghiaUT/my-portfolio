@@ -16,6 +16,7 @@ export interface Project {
   secondaryRepoUrl?: string;
   secondaryRepoLabel?: string;
   demoUrl?: string;
+  demoLabel?: string;
 }
 
 export interface ContactLink {

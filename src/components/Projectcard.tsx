@@ -56,7 +56,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                         rel="noreferrer"
                         className="btn btn--primary btn--small"
                     >
-                        Live Demo
+                        {project.demoLabel ?? 'Live Demo'}
                     </a>
                 )}
             </div>

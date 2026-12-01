@@ -7,7 +7,7 @@ export default function Footer() {
 
     return (
         <footer className="footer">
-            <p>&copy; {year} Trọng Nghĩa. Built with React, TypeScript &amp; three.js.</p>
+            <p>&copy; {year} Trọng Nghĩa. Built with React, TypeScript &amp; Vite.</p>
 
             <div className="footer__links">
                 {github && (

@@ -1,29 +1,150 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+/* ==========================================================================
+   Design Tokens — Dark (Anodized Graphite + Molten Amber)
+                   Light (Drafting Ivory + Signal Orange)
+   ========================================================================== */
 
-:root,
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette tokens */
+  --bg-light: #f4f1e8;
+  --bg-dark: #11141b;
+  --surface-light: #ebe6d9;
+  --surface-dark: #181c26;
+  --surface-elevated-light: #e2dccb;
+  --surface-elevated-dark: #202634;
+
+  --accent-light: #c93817;
+  --accent-dark: #ff9f0a;
+  --accent-strong-light: #d93d1a;
+  --accent-strong-dark: #ffb340;
+  --accent-hero-light: #f04a24;
+  --accent-hero-dark: #ff9f0a;
+  --on-accent-light: #ffffff;
+  --on-accent-dark: #11141b;
+
+  --text-light: #141923;
+  --text-dark: #f2f0e8;
+  --text-muted-light: #4d5566;
+  --text-muted-dark: #b4bac8;
+  --border-light: #d6cfbe;
+  --border-dark: #272e3e;
+
+  --cursor-glow-light: rgba(240, 74, 36, 0.09);
+  --cursor-glow-dark: rgba(255, 159, 10, 0.14);
+  --cursor-glow-outer-light: rgba(240, 74, 36, 0.02);
+  --cursor-glow-outer-dark: rgba(255, 159, 10, 0.04);
+
+  /* Fallback semantic tokens for browsers without light-dark() */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-hero: var(--accent-hero-light);
+  --on-accent: var(--on-accent-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --cursor-glow-color: var(--cursor-glow-light);
+  --cursor-glow-outer: var(--cursor-glow-outer-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
+    --accent-hero: var(--accent-hero-dark);
+    --on-accent: var(--on-accent-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --cursor-glow-color: var(--cursor-glow-dark);
+    --cursor-glow-outer: var(--cursor-glow-outer-dark);
+  }
+
+  /* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+    --accent-hero: light-dark(var(--accent-hero-light), var(--accent-hero-dark));
+    --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --cursor-glow-color: light-dark(var(--cursor-glow-light), var(--cursor-glow-dark));
+    --cursor-glow-outer: light-dark(var(--cursor-glow-outer-light), var(--cursor-glow-outer-dark));
+  }
+
+  accent-color: var(--accent);
+}
+
+/* Explicit data-theme fallback for browsers without :has() or light-dark() */
 [data-theme="dark"] {
-  --bg: #0a0f1c;
-  --surface: #111a2e;
-  --accent: #3d7af5;
-  --accent-strong: #5b93ff;
-  --text: #e7ecf7;
-  --text-muted: #8a94ab;
-  --border: #1f2a44;
-  --cursor-glow-color: rgba(61, 122, 245, 0.22);
-  --cursor-glow-outer: rgba(91, 147, 255, 0.08);
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-elevated: var(--surface-elevated-dark);
+  --accent: var(--accent-dark);
+  --accent-strong: var(--accent-strong-dark);
+  --accent-hero: var(--accent-hero-dark);
+  --on-accent: var(--on-accent-dark);
+  --text: var(--text-dark);
+  --text-muted: var(--text-muted-dark);
+  --border: var(--border-dark);
+  --cursor-glow-color: var(--cursor-glow-dark);
+  --cursor-glow-outer: var(--cursor-glow-outer-dark);
 }
 
 [data-theme="light"] {
-  --bg: #ffffff;
-  --surface: #f2f5fc;
-  --accent: #1d4ed8;
-  --accent-strong: #1640b0;
-  --text: #0f172a;
-  --text-muted: #5b6478;
-  --border: #dce3f0;
-  --cursor-glow-color: rgba(29, 78, 216, 0.1);
-  --cursor-glow-outer: rgba(37, 99, 235, 0.03);
+  color-scheme: light;
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-hero: var(--accent-hero-light);
+  --on-accent: var(--on-accent-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --cursor-glow-color: var(--cursor-glow-light);
+  --cursor-glow-outer: var(--cursor-glow-outer-light);
 }
+
+/* ==========================================================================
+   View Transitions (Theme Switching)
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Base & Tactile Material Texture
+   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -31,22 +152,56 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
+  position: relative;
   margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
   background-color: var(--bg);
   color: var(--text);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
+/* Fine surface grain so all sections share the anodized metal / drafting paper texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] body::before {
+  opacity: 0.04;
+}
+
+::selection {
+  background-color: var(--accent-hero);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 h1,
 h2,
 h3 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", "Inter", sans-serif;
   margin: 0;
 }
 
@@ -61,16 +216,18 @@ ul {
   padding: 0;
 }
 
-/* Cursor blurred glow effect */
+/* ==========================================================================
+   Cursor Subtle Ambient Glow
+   ========================================================================== */
 
 .cursor-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 220px;
-  height: 220px;
-  margin-top: -110px;
-  margin-left: -110px;
+  width: 240px;
+  height: 240px;
+  margin-top: -120px;
+  margin-left: -120px;
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
@@ -80,7 +237,7 @@ ul {
     var(--cursor-glow-outer) 45%,
     transparent 70%
   );
-  filter: blur(36px);
+  filter: blur(40px);
   opacity: 0;
   transform: translate3d(-9999px, -9999px, 0);
   transition: opacity 0.35s ease;
@@ -92,7 +249,7 @@ ul {
 }
 
 [data-theme="light"] .cursor-glow {
-  mix-blend-mode: normal;
+  mix-blend-mode: multiply;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -107,12 +264,14 @@ ul {
   }
 }
 
-/* Shared section layout */
+/* ==========================================================================
+   Shared Section Layout
+   ========================================================================== */
 
 .section {
   position: relative;
   z-index: 2;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 96px 24px;
 }
@@ -120,49 +279,65 @@ ul {
 .section__eyebrow {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
+  font-weight: 500;
   color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   margin: 0 0 12px;
 }
 
 .section__title {
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 600;
-  max-width: 640px;
+  letter-spacing: -0.02em;
+  max-width: 660px;
   margin-bottom: 40px;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
-/* Buttons */
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 12px 22px;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease;
   border: 1px solid transparent;
   cursor: pointer;
 }
 
 .btn--primary {
+  background-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+[data-theme="dark"] .btn--primary {
   background-color: var(--accent);
-  color: #ffffff;
 }
 
 .btn--primary:hover {
   background-color: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .btn--primary:hover {
+  background-color: var(--accent);
 }
 
 .btn--outline {
   border-color: var(--border);
   color: var(--text);
+  background-color: transparent;
 }
 
 .btn--outline:hover {
@@ -175,26 +350,32 @@ ul {
   font-size: 13px;
 }
 
-/* Navbar */
+/* ==========================================================================
+   Navbar — Floats cleanly over the full-bleed Hero
+   ========================================================================== */
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 32px;
+  padding: 22px clamp(24px, 4.2vw, 56px);
   background-color: transparent;
   border-bottom: 1px solid transparent;
   transition:
     background-color 0.3s ease,
-    border-color 0.3s ease;
+    border-color 0.3s ease,
+    padding 0.3s ease;
 }
 
 .navbar--scrolled {
-  background-color: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(10px);
+  padding-block: 14px;
+  background-color: color-mix(in oklab, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -202,19 +383,29 @@ ul {
   font-family: "JetBrains Mono", monospace;
   font-weight: 500;
   font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 .navbar__brand-dot {
   color: var(--accent);
 }
 
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
 .navbar__links {
   display: flex;
+  align-items: center;
   gap: 28px;
 }
 
 .navbar__link {
   font-size: 14px;
+  font-weight: 500;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
@@ -224,107 +415,293 @@ ul {
 }
 
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: color-mix(in oklab, var(--surface) 75%, transparent);
   color: var(--text);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .theme-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
+  transform: scale(1.04);
 }
 
-/* Hero */
+/* ==========================================================================
+   Hero — Dual Art Direction
+   Dark:  Macro Heat-Sink Monolith (left-aligned grotesk + arrow link)
+   Light: Architectural Drafting Paper (centred condensed poster + badge CTA)
+   ========================================================================== */
 
 .hero {
   position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: center;
+  min-height: 100svh;
+  width: 100%;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  isolation: isolate;
 }
 
-.hero__canvas {
+.hero__media {
+  position: absolute;
+  inset: -16px;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0) scale(1.02);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media {
+    inset: 0;
+    transform: none !important;
+    transition: none;
+  }
+}
+
+.hero__plate {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+  user-select: none;
 }
 
-.hero__content {
+.hero__plate--active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero__plate--dark {
+  object-position: 60% 50%;
+}
+
+.hero__plate--light {
+  object-position: center bottom;
+}
+
+/* Subtle edge scrims to preserve APCA Lc >= 65 on captions across all aspect ratios */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero--dark .hero__scrim {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(17, 20, 27, 0.42) 0%,
+      rgba(17, 20, 27, 0) 20%,
+      rgba(17, 20, 27, 0) 76%,
+      rgba(17, 20, 27, 0.78) 100%
+    );
+}
+
+.hero--light .hero__scrim {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(244, 241, 232, 0.25) 0%,
+      rgba(244, 241, 232, 0) 18%,
+      rgba(244, 241, 232, 0) 82%,
+      rgba(244, 241, 232, 0.16) 100%
+    );
+}
+
+/* Shared hero inner frame */
+.hero__inner {
   position: relative;
   z-index: 2;
-  max-width: 720px;
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 24px;
-  transform: translateX(-8vw);
-}
-
-.hero__prompt {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
-  color: var(--accent);
-  margin-bottom: 20px;
-}
-
-.hero__cursor {
-  animation: blink 1.1s steps(2, start) infinite;
-}
-
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
-}
-
-.hero__name {
-  font-size: clamp(40px, 7vw, 64px);
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.hero__role {
-  font-size: 18px;
-  color: var(--text-muted);
-  max-width: 560px;
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.hero__location {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 32px;
-}
-
-.hero__actions {
+  padding: clamp(92px, 12vh, 132px) clamp(24px, 4.2vw, 56px) clamp(24px, 3.6vh, 40px);
   display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* About */
+/* --- DARK MODE: Macro Heat-Sink Monolith --- */
+
+.hero__stage--dark {
+  margin-top: clamp(16px, 5vh, 64px);
+  max-width: min(860px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 3vh, 32px);
+}
+
+.hero__headline--dark {
+  font-family: "Inter", "Space Grotesk", sans-serif;
+  font-size: clamp(44px, 6.6vw, 94px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  color: var(--text);
+}
+
+.hero__headline--dark .hero__headline-accent {
+  color: var(--accent-hero);
+}
+
+.hero__link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hero__link-cta .hero__arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__link-cta:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.hero__link-cta:hover .hero__arrow {
+  transform: translateX(5px);
+}
+
+.hero__meta--dark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(11px, 0.85vw, 13px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- LIGHT MODE: Architectural Drafting Paper --- */
+
+.hero__stage--light {
+  margin-top: clamp(4px, 2.4vh, 28px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero__headline--light {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  font-size: clamp(62px, 12.6vw, 178px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hero__headline--light .hero__headline-accent {
+  color: var(--accent-hero);
+}
+
+.hero__footer--light {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hero__meta--light {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.hero__badge-cta {
+  flex-shrink: 0;
+  width: clamp(98px, 8.8vw, 126px);
+  height: clamp(98px, 8.8vw, 126px);
+  border-radius: 999px;
+  background-color: var(--accent-hero);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 28px rgba(240, 74, 36, 0.24);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.26s ease;
+}
+
+.hero__badge-cta .hero__arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__badge-cta:hover {
+  background-color: var(--accent-strong);
+  transform: scale(1.06);
+  box-shadow: 0 16px 36px rgba(201, 56, 23, 0.32);
+}
+
+.hero__badge-cta:hover .hero__arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
 
 .about__body p {
   color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 16px;
+  line-height: 1.75;
+  margin: 0 0 16px;
   max-width: 680px;
 }
 
-/* Skills */
+/* ==========================================================================
+   Skills
+   ========================================================================== */
 
 .skills__grid {
   display: grid;
@@ -347,19 +724,28 @@ ul {
 .skills__tag {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 6px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .skills__tag:hover {
-  color: #1640b0;
-  transform: rotateX(10deg) rotateY(-10deg) scale(1.05);
-  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--surface-elevated);
+  transform: translateY(-2px);
 }
-/* Projects */
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
 
 .projects__grid {
   display: grid;
@@ -376,8 +762,9 @@ ul {
   flex-direction: column;
   gap: 14px;
   transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    border-color 0.22s ease,
+    transform 0.22s ease,
+    background-color 0.22s ease;
 }
 
 .project-card:hover {
@@ -400,13 +787,14 @@ ul {
 .project-card__role {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
+  font-weight: 500;
   color: var(--accent);
 }
 
 .project-card__description {
   color: var(--text-muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   margin: 0;
 }
 
@@ -421,7 +809,7 @@ ul {
   color: var(--text-muted);
   padding-left: 14px;
   position: relative;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .project-card__highlights li::before {
@@ -458,10 +846,13 @@ ul {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 6px;
 }
 
-/* Contact */
+/* ==========================================================================
+   Contact
+   ========================================================================== */
 
 .contact__links {
   display: flex;
@@ -477,12 +868,14 @@ ul {
   border-bottom: 1px solid var(--border);
   transition:
     padding-left 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .contact__link:hover {
   padding-left: 16px;
   color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .contact__icon {
@@ -502,9 +895,13 @@ ul {
   font-size: 16px;
 }
 
-/* Footer */
+/* ==========================================================================
+   Footer & Section Dividers
+   ========================================================================== */
 
 .footer {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -512,7 +909,7 @@ ul {
   gap: 12px;
   padding: 32px 24px;
   border-top: 1px solid var(--border);
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   font-size: 13px;
   color: var(--text-muted);
@@ -523,11 +920,14 @@ ul {
   gap: 16px;
 }
 
-/* Section dividers */
+.footer__links a:hover {
+  color: var(--accent);
+}
 
 .section-divider {
   position: relative;
-  max-width: 960px;
+  z-index: 2;
+  max-width: 980px;
   margin: 0 auto;
   height: 1px;
   background: linear-gradient(
@@ -537,6 +937,10 @@ ul {
     var(--border) 85%,
     transparent
   );
+}
+
+.hero + .section-divider {
+  margin-top: 6px;
 }
 
 .section-divider__dot {
@@ -550,7 +954,9 @@ ul {
   transform: translate(-50%, -50%);
 }
 
-/* Scroll-reveal animation */
+/* ==========================================================================
+   Scroll Reveal
+   ========================================================================== */
 
 .reveal {
   opacity: 0;
@@ -564,8 +970,6 @@ ul {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* Stagger project cards once the section itself is revealed */
 
 .projects .project-card {
   opacity: 0;
@@ -602,49 +1006,79 @@ ul {
   }
 }
 
-/* Responsive */
+/* ==========================================================================
+   Forced Colors Mode (Windows High Contrast)
+   ========================================================================== */
 
-html,
-body {
-  overflow-x: hidden;
-  width: 100%;
+@media (forced-colors: active) {
+  .btn,
+  .hero__badge-cta,
+  .theme-toggle,
+  .project-card,
+  .skills__tag {
+    border: 1px solid ButtonText;
+  }
+
+  .section-divider {
+    background: none;
+    border-top: 1px solid CanvasText;
+  }
+
+  .section-divider__dot {
+    border: 2px solid CanvasText;
+  }
+
+  .hero__plate {
+    opacity: 0.2;
+  }
 }
 
-body {
-  min-height: 100vh;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 
 @media (max-width: 900px) {
   .navbar {
     padding: 16px 20px;
   }
 
-  .hero {
-    min-height: 88svh;
-    align-items: flex-start;
-    padding-top: 24px;
+  .hero__plate--dark {
+    object-position: 68% bottom;
   }
 
-  .hero__content {
-    transform: none;
-    padding: 0 20px;
-    max-width: 100%;
+  .hero--dark .hero__scrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(17, 20, 27, 0.86) 0%,
+      rgba(17, 20, 27, 0.56) 44%,
+      rgba(17, 20, 27, 0.14) 70%,
+      rgba(17, 20, 27, 0.88) 100%
+    );
   }
 
-  .hero__name {
-    line-height: 1.05;
+  .hero__stage--dark {
+    margin-top: clamp(12px, 4vh, 36px);
   }
 
-  .hero__actions {
+  .hero__headline--light {
+    font-size: clamp(54px, 14.5vw, 112px);
+    white-space: normal;
+  }
+
+  .hero--light .hero__scrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(244, 241, 232, 0.3) 0%,
+      rgba(244, 241, 232, 0) 35%,
+      rgba(244, 241, 232, 0) 72%,
+      rgba(244, 241, 232, 0.86) 100%
+    );
+  }
+
+  .hero__meta--dark {
     flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero__actions .btn {
-    width: 100%;
-    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 
@@ -713,21 +1147,32 @@ body {
     padding: 14px 16px;
   }
 
-  .hero__prompt {
+  .hero__inner {
+    padding: 84px 18px 22px;
+  }
+
+  .hero__headline--dark {
+    font-size: clamp(38px, 11.5vw, 52px);
+  }
+
+  .hero__headline--light {
+    font-size: clamp(50px, 15.5vw, 72px);
+  }
+
+  .hero__footer--light {
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .hero__meta--light {
+    font-size: 10.5px;
+    gap: 4px;
+  }
+
+  .hero__badge-cta {
+    width: 86px;
+    height: 86px;
     font-size: 12px;
-    margin-bottom: 14px;
-  }
-
-  .hero__name {
-    font-size: clamp(32px, 10vw, 42px);
-  }
-
-  .hero__role {
-    font-size: 16px;
-  }
-
-  .hero__location {
-    margin-bottom: 24px;
   }
 
   .btn {
