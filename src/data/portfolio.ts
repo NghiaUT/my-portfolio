@@ -6,7 +6,7 @@ export const skillGroups: SkillGroup[] = [
     items: ["TypeScript", "JavaScript", "Java", "Python", "C++"],
   },
   {
-    category: "Backend & Databases",
+    category: "Backend & databases",
     items: [
       "Node.js",
       "Express",
@@ -22,7 +22,7 @@ export const skillGroups: SkillGroup[] = [
     items: ["React", "Vite", "TailwindCSS", "React Query"],
   },
   {
-    category: "DevOps & Observability",
+    category: "DevOps & observability",
     items: ["Docker", "Git", "Prometheus", "Grafana"],
   },
 ];
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     id: "ticket-booking-api",
     title: "Ticket Booking API",
-    role: "Backend Developer · Personal Project",
+    role: "Backend developer, personal project",
     description:
       "High-concurrency event ticketing backend engineered to handle flash-sale seat reservations without double-booking, with real-time seat updates and payment webhooks.",
     highlights: [
@@ -52,12 +52,12 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/NghiaUT/TicketBooking-Java",
     demoUrl: "https://ticketbooking-java.onrender.com/swagger-ui/index.html",
-    demoLabel: "Swagger UI",
+    demoLabel: "Open Swagger UI",
   },
   {
     id: "fotobook",
     title: "Fotobook",
-    role: "Full-stack Developer · NUS Technology Internship",
+    role: "Full-stack developer, NUS Technology internship",
     description:
       "Full-stack photo-sharing platform built from Figma as a TypeScript monorepo during an internship at NUS Technology.",
     highlights: [
@@ -84,7 +84,7 @@ export const projects: Project[] = [
   {
     id: "eventpass",
     title: "EventPass",
-    role: "Business Analyst → Fullstack Developer",
+    role: "Business analyst to full-stack developer",
     description:
       "Scrum-based event ticketing platform supporting dynamic QR code check-in and social login via Google and Facebook.",
     highlights: [
@@ -99,7 +99,7 @@ export const projects: Project[] = [
   {
     id: "coursecamp",
     title: "CourseCamp",
-    role: "Fullstack Developer",
+    role: "Full-stack developer",
     description:
       "Online course management and payment platform, developed as a university capstone project (HK251).",
     highlights: [
@@ -109,11 +109,10 @@ export const projects: Project[] = [
     techStack: ["React", "Node.js", "Express", "JavaScript"],
     repoUrl: "https://github.com/NghiaUT/CourseCamp_Frontend",
     secondaryRepoUrl: "https://github.com/NghiaUT/CourseCamp-Backend",
-    secondaryRepoLabel: "Backend Repo",
+    secondaryRepoLabel: "View backend",
   },
 ];
 
-// TODO: replace with your real email address before deploying
 export const contactLinks: ContactLink[] = [
   {
     label: "Email",

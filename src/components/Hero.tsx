@@ -1,58 +1,15 @@
-import { useEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import { useTheme } from '../hooks/useTheme';
 import heroDarkPlate from '../assets/hero-dark-monolith.webp';
+import heroDarkPlate2x from '../assets/hero-dark-monolith-2x.webp';
 import heroLightPlate from '../assets/hero-light-prism.webp';
+import heroLightPlate2x from '../assets/hero-light-prism-2x.webp';
+
+const stepStyle = (index: number) => ({ '--i': index }) as CSSProperties;
 
 export default function Hero() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  // Subtle GPU-accelerated mouse parallax on fine pointers (respects reduced motion)
-  useEffect(() => {
-    const media = mediaRef.current;
-    if (!media) return;
-
-    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouch || prefersReducedMotion) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let frameId = 0;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const nx = event.clientX / window.innerWidth - 0.5;
-      const ny = event.clientY / window.innerHeight - 0.5;
-      targetX = -nx * 18;
-      targetY = -ny * 12;
-    };
-
-    const handleMouseLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      media.style.setProperty('--hero-px', `${currentX.toFixed(2)}px`);
-      media.style.setProperty('--hero-py', `${currentY.toFixed(2)}px`);
-      frameId = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
-    frameId = requestAnimationFrame(tick);
-
-    return () => {
-      if (frameId) cancelAnimationFrame(frameId);
-      window.removeEventListener('pointermove', handlePointerMove);
-      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, []);
 
   return (
     <section
@@ -60,21 +17,25 @@ export default function Hero() {
       className={`hero ${isDark ? 'hero--dark' : 'hero--light'}`}
       aria-label="Introduction"
     >
-      <div ref={mediaRef} className="hero__media" aria-hidden="true">
+      <div className="hero__media" aria-hidden="true">
         <img
-          src={heroDarkPlate}
+          src={heroDarkPlate2x}
+          srcSet={`${heroDarkPlate} 1264w, ${heroDarkPlate2x} 2528w`}
+          sizes="100vw"
           alt=""
-          width={1264}
-          height={756}
+          width={2528}
+          height={1512}
           decoding="async"
           fetchPriority={isDark ? 'high' : 'low'}
           className={`hero__plate hero__plate--dark ${isDark ? 'hero__plate--active' : ''}`}
         />
         <img
-          src={heroLightPlate}
+          src={heroLightPlate2x}
+          srcSet={`${heroLightPlate} 1264w, ${heroLightPlate2x} 2528w`}
+          sizes="100vw"
           alt=""
-          width={1264}
-          height={848}
+          width={2528}
+          height={1696}
           decoding="async"
           fetchPriority={!isDark ? 'high' : 'low'}
           className={`hero__plate hero__plate--light ${!isDark ? 'hero__plate--active' : ''}`}
@@ -83,47 +44,44 @@ export default function Hero() {
 
       <div className="hero__scrim" aria-hidden="true" />
 
-      {isDark ? (
-        <div className="hero__inner hero__inner--dark">
-          <div className="hero__stage hero__stage--dark">
-            <h1 className="hero__headline hero__headline--dark">
-              Reliable backend
-              <br />
-              <span className="hero__headline-accent">systems.</span>
-            </h1>
+      <div className="hero__inner">
+        <div className="hero__stage hero__entrance">
+          <h1 className="hero__headline" style={stepStyle(0)}>
+            Reliable backend
+            <br />
+            systems.
+          </h1>
+          <p className="hero__subhead" style={stepStyle(1)}>
+            Trọng Nghĩa — Computer Science senior at HCMUT building concurrent APIs,
+            consistent data models, and full-stack web apps.
+          </p>
 
-            <a href="#projects" className="hero__link-cta">
-              Read case studies <span className="hero__arrow" aria-hidden="true">→</span>
+          <div className="hero__actions" style={stepStyle(2)}>
+            <a href="#projects" className="hero__cta">
+              <span>Read case studies</span>
+              <span className="link-arrow" aria-hidden="true">→</span>
             </a>
-          </div>
-
-          <div className="hero__meta hero__meta--dark" aria-label="Profile details">
-            <span>TRỌNG NGHĨA · BACKEND &amp; FULL-STACK</span>
-            <span>HCMUT CS &apos;26 · HO CHI MINH CITY</span>
-            <span>NODE.JS · SPRING BOOT · POSTGRESQL · REDIS</span>
-          </div>
-        </div>
-      ) : (
-        <div className="hero__inner hero__inner--light">
-          <div className="hero__stage hero__stage--light">
-            <h1 className="hero__headline hero__headline--light">
-              CRAFTED TO <span className="hero__headline-accent">SCALE</span>
-            </h1>
-          </div>
-
-          <div className="hero__footer hero__footer--light">
-            <div className="hero__meta hero__meta--light" aria-label="Profile details">
-              <span>TRỌNG NGHĨA · BACKEND ENGINEER</span>
-              <span>HCMUT CS &apos;26 · HCMC</span>
-              <span>NODE.JS · SPRING BOOT · POSTGRESQL · DOCKER</span>
-            </div>
-
-            <a href="#projects" className="hero__badge-cta">
-              View work <span className="hero__arrow" aria-hidden="true">→</span>
+            <a href="#contact" className="hero__secondary">
+              Get in touch
             </a>
           </div>
         </div>
-      )}
+
+        <dl className="hero__meta hero__entrance-meta" style={stepStyle(3)} aria-label="Profile summary">
+          <div className="hero__meta-item">
+            <dt>Focus</dt>
+            <dd>Backend &amp; full-stack engineering</dd>
+          </div>
+          <div className="hero__meta-item">
+            <dt>Location</dt>
+            <dd>HCMUT CS &apos;26, Ho Chi Minh City</dd>
+          </div>
+          <div className="hero__meta-item">
+            <dt>Core stack</dt>
+            <dd>Node.js, Spring Boot, PostgreSQL, Redis</dd>
+          </div>
+        </dl>
+      </div>
     </section>
   );
 }

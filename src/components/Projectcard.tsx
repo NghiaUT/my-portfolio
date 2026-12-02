@@ -1,65 +1,81 @@
-import type { Project } from "../types/index.type";
+import type { Project } from '../types/index.type';
 
 interface ProjectCardProps {
-    project: Project;
+  project: Project;
+  featured?: boolean;
+  spotlight?: boolean;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
-    return (
-        <article className="project-card">
-            <div className="project-card__header">
-                <h3 className="project-card__title">{project.title}</h3>
-                {project.role && (
-                    <span className="project-card__role">{project.role}</span>
-                )}
-            </div>
+export default function ProjectCard({
+  project,
+  featured = false,
+  spotlight = false,
+}: ProjectCardProps) {
+  return (
+    <article
+      id={`project-${project.id}`}
+      className={`project-card ${featured ? 'project-card--featured' : ''} ${
+        spotlight ? 'project-card--spotlight' : ''
+      }`}
+    >
+      <div className="project-card__lead">
+        <div className="project-card__header">
+          <h3 className="project-card__title">{project.title}</h3>
+          {project.role && (
+            <span className="project-card__role">{project.role}</span>
+          )}
+        </div>
 
-            <p className="project-card__description">{project.description}</p>
+        <p className="project-card__description">{project.description}</p>
 
-            <ul className="project-card__highlights">
-                {project.highlights.map((point) => (
-                    <li key={point}>{point}</li>
-                ))}
-            </ul>
+        <ul className="project-card__tech" aria-label="Technologies used">
+          {project.techStack.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
 
-            <ul className="project-card__tech">
-                {project.techStack.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                ))}
-            </ul>
+        <div className="project-card__links">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--primary btn--small"
+            >
+              <span>{project.demoLabel ?? 'Open live demo'}</span>
+              <span className="link-arrow-up" aria-hidden="true">↗</span>
+            </a>
+          )}
 
-            <div className="project-card__links">
-                <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn--outline btn--small"
-                >
-                    {project.secondaryRepoUrl ? 'Frontend Repo' : 'View Repo'}
-                </a>
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn--outline btn--small"
+          >
+            <span>{project.secondaryRepoUrl ? 'View frontend' : 'View source'}</span>
+            <span className="link-arrow-up" aria-hidden="true">↗</span>
+          </a>
 
-                {project.secondaryRepoUrl && (
-                    <a
-                        href={project.secondaryRepoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn--outline btn--small"
-                    >
-                        {project.secondaryRepoLabel ?? 'Backend Repo'}
-                    </a>
-                )}
+          {project.secondaryRepoUrl && (
+            <a
+              href={project.secondaryRepoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--outline btn--small"
+            >
+              <span>{project.secondaryRepoLabel ?? 'View backend'}</span>
+              <span className="link-arrow-up" aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
 
-                {project.demoUrl && (
-                    <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn--primary btn--small"
-                    >
-                        {project.demoLabel ?? 'Live Demo'}
-                    </a>
-                )}
-            </div>
-        </article>
-    );
+      <ul className="project-card__highlights" aria-label="Engineering highlights">
+        {project.highlights.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </article>
+  );
 }

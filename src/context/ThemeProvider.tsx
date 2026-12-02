@@ -84,7 +84,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         flushSync(applyUpdate);
       });
     } else {
-      applyUpdate();
+      // Disable transitions for one frame so colors never fade at mismatched speeds
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      flushSync(applyUpdate);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove('theme-switching');
+        });
+      });
     }
   };
 
