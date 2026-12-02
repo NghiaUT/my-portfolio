@@ -23,6 +23,7 @@
   --dur-collapse: 190ms;
   --dur-swap: 300ms;
   --dur-entrance: 350ms;
+  --dur-pulse: 480ms;
 
   /* Raw palette tokens — single neutral temperature per theme */
   --bg-light: #f5f2ea;
@@ -45,6 +46,8 @@
   --text-muted-dark: #adb6c7;
   --border-light: #d9d2c4;
   --border-dark: #262d3d;
+  --grid-line-light: rgb(30 27 22 / 0.055);
+  --grid-line-dark: rgb(233 238 246 / 0.045);
 
   /* Layered neutral shadow (Tip 7: 3 layers, max blur 24px, max opacity 0.14) */
   --shadow-float:
@@ -62,6 +65,7 @@
   --text: var(--text-light);
   --text-muted: var(--text-muted-light);
   --border: var(--border-light);
+  --grid-line: var(--grid-line-light);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
@@ -73,6 +77,7 @@
     --text: var(--text-dark);
     --text-muted: var(--text-muted-dark);
     --border: var(--border-dark);
+    --grid-line: var(--grid-line-dark);
   }
 
   /* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
@@ -94,6 +99,7 @@
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
   }
 
   accent-color: var(--accent);
@@ -111,6 +117,7 @@
   --text: var(--text-dark);
   --text-muted: var(--text-muted-dark);
   --border: var(--border-dark);
+  --grid-line: var(--grid-line-dark);
 }
 
 [data-theme="light"] {
@@ -124,6 +131,7 @@
   --text: var(--text-light);
   --text-muted: var(--text-muted-light);
   --border: var(--border-light);
+  --grid-line: var(--grid-line-light);
 }
 
 /* Prevent staggered color transitions across elements on theme switch */
@@ -272,6 +280,104 @@ ul {
 .link-arrow-up {
   display: inline-block;
   transition: transform var(--dur-hover) var(--ease-out);
+}
+
+/* ==========================================================================
+   Below-Hero Architectural Grid (Static) & One-Shot Signal Section Dividers
+   ========================================================================== */
+
+.content-band {
+  position: relative;
+  isolation: isolate;
+}
+
+.content-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 88px,
+    #000 calc(100% - 96px),
+    transparent 100%
+  );
+}
+
+.section-divider {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 24px;
+}
+
+.section-divider + .section {
+  padding-top: 72px;
+}
+
+.section-divider__track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  container-type: inline-size;
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    var(--border) 0%,
+    var(--border) 78%,
+    transparent 100%
+  );
+}
+
+.section-divider__pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--accent) 72%,
+    var(--text) 92%,
+    transparent 100%
+  );
+}
+
+/* Opt in to the one-shot divider pulse only when motion is allowed */
+.section-divider[data-revealed] .section-divider__pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: divider-signal var(--dur-pulse) var(--ease-out) 1 both;
+  }
+}
+
+@keyframes divider-signal {
+  0% {
+    transform: translate3d(-160px, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  78% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(100cqi, 0, 0);
+    opacity: 0;
+  }
 }
 
 /* ==========================================================================
@@ -1517,6 +1623,16 @@ ul {
   .hero__plate {
     opacity: 0.2;
   }
+
+  .content-band::before,
+  .section-divider__pulse {
+    display: none;
+  }
+
+  .section-divider__track {
+    background: none;
+    border-top: 1px solid CanvasText;
+  }
 }
 
 /* ==========================================================================
@@ -1578,6 +1694,15 @@ ul {
     padding: 64px 20px 0;
   }
 
+  .section-divider {
+    margin-top: 56px;
+    padding: 0 20px;
+  }
+
+  .section-divider + .section {
+    padding-top: 56px;
+  }
+
   .section:last-of-type {
     padding-bottom: 64px;
   }
@@ -1621,6 +1746,15 @@ ul {
 @media (max-width: 480px) {
   .section {
     padding: 56px 16px 0;
+  }
+
+  .section-divider {
+    margin-top: 48px;
+    padding: 0 16px;
+  }
+
+  .section-divider + .section {
+    padding-top: 48px;
   }
 
   .section:last-of-type {
