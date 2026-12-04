@@ -30,3 +30,48 @@ export interface ThemeContextValue {
   theme: Theme;
   toggleTheme: () => void;
 }
+
+export type TechIconKey =
+  | "nodejs"
+  | "springboot"
+  | "postgresql"
+  | "typescript"
+  | "react"
+  | "java"
+  | "javascript"
+  | "mysql"
+  | "redis"
+  | "docker"
+  | "python"
+  | "prisma"
+  | "cplusplus"
+  | "grafana";
+
+export interface GitHubRepoRef {
+  name: string;
+  url: string;
+  note: string;
+}
+
+export interface TechNode {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  x: number;
+  z: number;
+  depth: number;
+  radius: number;
+  scale: number;
+  color: string;
+  iconKey: TechIconKey;
+  projectIds: string[];
+  githubRefs: GitHubRepoRef[];
+}
+
+export interface TechTerrainHandle {
+  zoomIn: () => void;
+  zoomOut: () => void;
+  resetView: () => void;
+  focusNode: (nodeId: string) => void;
+}

@@ -4,6 +4,7 @@ import ThemeToggle from './ThemeToggle';
 const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
   { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'stack-map', label: 'Stack map', href: '#stack-map' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];

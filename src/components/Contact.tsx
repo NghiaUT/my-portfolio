@@ -80,7 +80,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact">
       <h2 className="section__title">
-        Open to backend and full-stack roles, internships, or technical discussions.
+        Glad to connect with you.
       </h2>
 
       <div className="contact__links">
