@@ -1,4 +1,5 @@
 import { contactLinks } from '../data/portfolio';
+import FooterOwl from './FooterOwl';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -7,6 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      <FooterOwl />
       <p>&copy; {year} Trọng Nghĩa</p>
 
       <div className="footer__links">
