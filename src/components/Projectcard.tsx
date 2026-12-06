@@ -1,4 +1,5 @@
 import type { Project } from '../types/index.type';
+import { trackEvent } from '../utils/analytics';
 
 interface ProjectCardProps {
   project: Project;
@@ -11,6 +12,8 @@ export default function ProjectCard({
   featured = false,
   spotlight = false,
 }: ProjectCardProps) {
+  const eventSlug = project.id.replace(/-/g, '_');
+
   return (
     <article
       id={`project-${project.id}`}
@@ -41,6 +44,10 @@ export default function ProjectCard({
               target="_blank"
               rel="noreferrer"
               className="btn btn--primary btn--small"
+              onClick={() => {
+                trackEvent('project_demo_click', { project_demo: project.id });
+                trackEvent(`project_demo_${eventSlug}`);
+              }}
             >
               <span>{project.demoLabel ?? 'Open live demo'}</span>
               <span className="link-arrow-up" aria-hidden="true">↗</span>
@@ -52,6 +59,10 @@ export default function ProjectCard({
             target="_blank"
             rel="noreferrer"
             className="btn btn--outline btn--small"
+            onClick={() => {
+              trackEvent('project_source_click', { project_source: project.id });
+              trackEvent(`project_source_${eventSlug}`);
+            }}
           >
             <span>{project.secondaryRepoUrl ? 'View frontend' : 'View source'}</span>
             <span className="link-arrow-up" aria-hidden="true">↗</span>
@@ -63,6 +74,12 @@ export default function ProjectCard({
               target="_blank"
               rel="noreferrer"
               className="btn btn--outline btn--small"
+              onClick={() => {
+                trackEvent('project_secondary_source_click', {
+                  project_source: `${project.id}-backend`,
+                });
+                trackEvent(`project_source_${eventSlug}_backend`);
+              }}
             >
               <span>{project.secondaryRepoLabel ?? 'View backend'}</span>
               <span className="link-arrow-up" aria-hidden="true">↗</span>

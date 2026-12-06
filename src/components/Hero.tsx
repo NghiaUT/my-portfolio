@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTheme } from '../hooks/useTheme';
+import { trackEvent } from '../utils/analytics';
 import heroDarkPlate from '../assets/hero-dark-monolith.webp';
 import heroDarkPlate2x from '../assets/hero-dark-monolith-2x.webp';
 import heroLightPlate from '../assets/hero-light-prism.webp';
@@ -57,11 +58,19 @@ export default function Hero() {
           </p>
 
           <div className="hero__actions" style={stepStyle(2)}>
-            <a href="#projects" className="hero__cta">
+            <a
+              href="#projects"
+              className="hero__cta"
+              onClick={() => trackEvent('hero_cta_projects')}
+            >
               <span>Read case studies</span>
               <span className="link-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#contact" className="hero__secondary">
+            <a
+              href="#contact"
+              className="hero__secondary"
+              onClick={() => trackEvent('hero_cta_contact')}
+            >
               Get in touch
             </a>
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { projects, skillGroups } from '../data/portfolio';
 import type { Project } from '../types/index.type';
+import { trackEvent } from '../utils/analytics';
 
 function findProjectsForSkill(skill: string): Project[] {
   const needle = skill.toLowerCase();
@@ -33,12 +34,14 @@ export default function Skills() {
     if (selectedSkill === skill) {
       setSelectedSkill(null);
     } else {
+      trackEvent('skill_select', { skills_selected: skill });
       setSelectedSkill(skill);
       setLastSkill(skill);
     }
   };
 
   const handleJumpToProject = (projectId: string) => {
+    trackEvent('skill_jump_project', { project_jump: projectId });
     window.dispatchEvent(
       new CustomEvent('portfolio:focus-project', { detail: { projectId } }),
     );

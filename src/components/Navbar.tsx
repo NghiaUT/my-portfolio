@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
+import { trackEvent } from '../utils/analytics';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
@@ -110,6 +111,7 @@ export default function Navbar() {
                   href={link.href}
                   className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
                   aria-current={isActive ? 'location' : undefined}
+                  onClick={() => trackEvent('nav_click', { nav_target: link.id })}
                 >
                   {link.label}
                 </a>
@@ -170,7 +172,10 @@ export default function Navbar() {
                   href={link.href}
                   className={`mobile-drawer__link ${isActive ? 'mobile-drawer__link--active' : ''}`}
                   aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    trackEvent('nav_click', { nav_target: link.id });
+                    setMenuOpen(false);
+                  }}
                 >
                   <span>{link.label}</span>
                   <span className="link-arrow" aria-hidden="true">→</span>

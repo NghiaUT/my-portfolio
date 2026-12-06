@@ -6,6 +6,7 @@ import {
   playNotebookSound,
   unlockOwlAudio,
 } from '../utils/owlSound';
+import { trackEvent } from '../utils/analytics';
 
 type OwlAction = 'greet' | 'kite' | 'notebook';
 type EyeState = 'normal' | 'blink' | 'happy' | 'up' | 'down';
@@ -298,6 +299,7 @@ export default function FooterOwl() {
     };
 
     const triggerHop = () => {
+      trackEvent('footer_owl_click');
       unlockOwlAudio();
       if (hopTimeout !== null) window.clearTimeout(hopTimeout);
       isHopping = true;

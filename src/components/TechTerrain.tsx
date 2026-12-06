@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type K
 import { projects, techNodes } from '../data/portfolio';
 import { useTheme } from '../hooks/useTheme';
 import type { TechTerrainHandle } from '../types/index.type';
+import { trackEvent } from '../utils/analytics';
 
 const TechTerrainCanvas = lazy(() => import('./TechTerrainCanvas'));
 
@@ -35,6 +36,9 @@ export default function TechTerrain() {
   const handleSelectNode = (id: string | null, focusCamera = false) => {
     setSelectedId(id);
     if (id) {
+      if (id !== selectedId) {
+        trackEvent('terrain_node_select', { terrain_nodes: id });
+      }
       setLastSelectedId(id);
       if (focusCamera) {
         terrainRef.current?.focusNode(id);
@@ -81,6 +85,7 @@ export default function TechTerrain() {
   };
 
   const handleJumpToProject = (projectId: string) => {
+    trackEvent('terrain_jump_project', { project_jump: projectId });
     window.dispatchEvent(
       new CustomEvent('portfolio:focus-project', { detail: { projectId } }),
     );
@@ -228,6 +233,11 @@ export default function TechTerrain() {
                           rel="noopener noreferrer"
                           className="stack-map__repo-link"
                           title={repo.note}
+                          onClick={() =>
+                            trackEvent('terrain_repo_click', {
+                              terrain_repo: repo.name,
+                            })
+                          }
                         >
                           <span>{repo.name}</span>
                           <span className="link-arrow-up" aria-hidden="true">↗</span>

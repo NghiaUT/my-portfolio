@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import type { ReactNode } from 'react';
 import type { Theme } from '../types/index.type';
 import { ThemeContext } from './ThemeContext';
+import { setTag, trackEvent } from '../utils/analytics';
 
 const STORAGE_KEY = 'portfolio-theme';
 
@@ -37,6 +38,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     syncDocumentTheme(override, theme);
+    setTag('theme', theme);
   }, [override, theme]);
 
   // Keep in sync with OS color-scheme changes without clearing an explicit user override
@@ -63,6 +65,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     const target: Theme = theme === 'dark' ? 'light' : 'dark';
     const nextOverride: Theme | null = target === systemTheme ? null : target;
+    trackEvent('theme_toggle');
+    trackEvent(target === 'dark' ? 'theme_switch_dark' : 'theme_switch_light');
 
     const applyUpdate = () => {
       try {

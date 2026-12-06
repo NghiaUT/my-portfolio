@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { contactLinks } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 
 const ICONS: Record<string, ReactElement> = {
   github: (
@@ -57,6 +58,7 @@ export default function Contact() {
   }, []);
 
   const handleCopyEmail = async (email: string) => {
+    trackEvent('contact_email_copy', { contact_clicked: 'email_copy' });
     const ok = await copyText(email);
     window.clearTimeout(resetTimerRef.current);
 
@@ -93,6 +95,11 @@ export default function Contact() {
                 target={isEmail ? undefined : '_blank'}
                 rel={isEmail ? undefined : 'noreferrer'}
                 className="contact__link"
+                onClick={() =>
+                  trackEvent(`contact_${link.icon}_click`, {
+                    contact_clicked: link.icon,
+                  })
+                }
               >
                 <span className="contact__icon">{ICONS[link.icon]}</span>
                 <span className="contact__text">

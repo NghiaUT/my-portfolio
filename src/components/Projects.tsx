@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { projects } from '../data/portfolio';
 import type { Project } from '../types/index.type';
 import ProjectCard from './Projectcard';
+import { trackEvent } from '../utils/analytics';
 
 type FilterId = 'all' | 'backend' | 'fullstack';
 
@@ -96,6 +97,9 @@ export default function Projects() {
   }, []);
 
   const handleSelectFilter = (id: FilterId, viaKeyboard = false) => {
+    if (id !== activeFilter) {
+      trackEvent('project_filter_change', { project_filter: id });
+    }
     setInstantThumb(viaKeyboard);
     setActiveFilter(id);
   };
